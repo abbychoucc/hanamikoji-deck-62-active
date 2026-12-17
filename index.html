@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>花見小路｜品牌策略整理（62頁互動簡報）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. 暖奶油粉棕設計系統與字體變數
+       ========================================================================== */
+    :root {
+      --bg-cream: #FAF6F0;
+      --bg-card: #FFFDF9;
+      --bg-card-alt: #F4ECE1;
+      --text-cocoa: #3D2E27;
+      --text-taupe: #7A685E;
+      --text-muted: #9E8D83;
+      --accent-rose: #B87D6B;
+      --accent-rose-dark: #965E4D;
+      --accent-rose-light: #F3E5DF;
+      --accent-sage: #7D8C75;
+      --accent-sage-light: #E8EDE5;
+      --accent-gold: #C89B63;
+      --border-warm: #E8DDD0;
+      --shadow-card: 0 8px 24px rgba(61, 46, 39, 0.06);
+      --shadow-soft: 0 12px 32px rgba(61, 46, 39, 0.1);
+      --shadow-elevated: 0 18px 40px rgba(61, 46, 39, 0.14);
+      --font-serif: 'Noto Serif TC', serif;
+      --font-sans: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --spot-x: 90%;
+      --spot-y: 12%;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #241B17;
+      color: var(--text-cocoa);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 外層視窗：置中承載 16:9 簡報主容器 */
+    .presentation-viewport {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 50%, #33251F 0%, #1B1310 100%);
+      padding: 12px;
+    }
+
+    /* 簡報主容器（Fullscreen API 目標節點）：16:9 自適應 */
+    .slide-stage {
+      width: 100%;
+      height: 100%;
+      max-width: 177.78vh;
+      max-height: 56.25vw;
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at var(--spot-x) var(--spot-y), rgba(184, 125, 107, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 8% 92%, rgba(125, 140, 117, 0.11) 0%, transparent 40%);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.52);
+      border: 1px solid rgba(232, 221, 208, 0.35);
+    }
+
+    /* 真正的 Fullscreen API 全螢幕狀態：以 16:9 比例置中並盡可能填滿螢幕 */
+    .slide-stage:fullscreen,
+    .slide-stage:-webkit-full-screen,
+    .slide-stage:-moz-full-screen,
+    .slide-stage:-ms-fullscreen {
+      width: 100vw !important;
+      height: 100vh !important;
+      max-width: 177.78vh !important;
+      max-height: 56.25vw !important;
+      margin: auto !important;
+      border-radius: 0 !important;
+      border: none !important;
+      background-color: var(--bg-cream) !important;
+    }
+
+    .slide-stage::backdrop {
+      background-color: #1A120F;
+    }
+
+    /* ==========================================================================
+       2. 頂部導覽列
+       ========================================================================== */
+    .slide-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 24px;
+      border-bottom: 1px solid var(--border-warm);
+      background: rgba(250, 246, 240, 0.94);
+      backdrop-filter: blur(8px);
+      z-index: 20;
+      flex-shrink: 0;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text-cocoa);
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-rose);
+      flex-shrink: 0;
+    }
+
+    .chapter-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 0;
+    }
+
+    .chapter-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chapter-pill {
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-taupe);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: var(--font-sans);
+      white-space: nowrap;
+    }
+
+    .chapter-pill:hover {
+      background: var(--bg-card);
+      border-color: var(--border-warm);
+      color: var(--text-cocoa);
+    }
+
+    .chapter-pill.active {
+      background: var(--accent-rose);
+      color: #FFFDF9;
+      font-weight: 500;
+      box-shadow: 0 3px 10px rgba(184, 125, 107, 0.28);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      color: var(--text-cocoa);
+      border-radius: 9px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+      font-family: var(--font-sans);
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent-rose);
+      color: var(--accent-rose-dark);
+      background: var(--accent-rose-light);
+    }
+
+    .icon-btn.primary {
+      background: var(--accent-rose);
+      border-color: var(--accent-rose);
+      color: #FFFDF9;
+    }
+
+    .icon-btn.primary:hover {
+      background: var(--accent-rose-dark);
+      border-color: var(--accent-rose-dark);
+      color: #FFFDF9;
+    }
+
+    /* ==========================================================================
+       3. 投影片內容區與排版元件
+       ========================================================================== */
+    .slide-viewport {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 36px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide-inner {
+      width: 100%;
+      max-width: 1240px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: slideFadeIn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent-rose);
+      text-transform: uppercase;
+    }
+
+    .slide-title {
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 2.2vw, 30px);
+      font-weight: 700;
+      color: var(--text-cocoa);
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+
+    .slide-subtitle {
+      font-size: 13.5px;
+      color: var(--text-taupe);
+      line-height: 1.5;
+      margin-top: 4px;
+    }
+
+    .slide-header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .page-badge {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      color: var(--text-taupe);
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* 封面樣式 */
+    .cover-box {
+      text-align: center;
+      max-width: 820px;
+      margin: auto;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cover-title {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 700;
+      color: var(--text-cocoa);
+      line-height: 1.2;
+    }
+
+    .cover-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-taupe);
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      padding: 10px 18px;
+      border-radius: 999px;
+    }
+
+    /* 網格與卡片 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2, .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .slide-viewport {
+        padding: 16px 18px;
+      }
+    }
+
+    .card {
+      background: linear-gradient(180deg, #FFFDF9 0%, #FCF8F2 100%);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .card.interactive-card {
+      cursor: pointer;
+    }
+
+    .card.interactive-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-elevated);
+      border-color: rgba(184, 125, 107, 0.55);
+    }
+
+    .card.selected-focus {
+      outline: 2px solid var(--accent-rose);
+      background: linear-gradient(180deg, #FFFDF9 0%, #F9EFEA 100%);
+      box-shadow: 0 14px 30px rgba(184, 125, 107, 0.2);
+    }
+
+    .card.rose {
+      background: linear-gradient(180deg, #F8ECE7 0%, #F1DFD8 100%);
+      border-color: rgba(184, 125, 107, 0.4);
+    }
+
+    .card.sage {
+      background: linear-gradient(180deg, #EFF3EC 0%, #E4EBE0 100%);
+      border-color: rgba(125, 140, 117, 0.4);
+    }
+
+    .card.alt {
+      background: linear-gradient(180deg, #F8F1E8 0%, #EFE5D8 100%);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-rose-light);
+      color: var(--accent-rose-dark);
+      margin-bottom: 6px;
+    }
+
+    .card-num {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent-rose);
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-cocoa);
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+
+    .card-body {
+      font-size: 13px;
+      color: var(--text-taupe);
+      line-height: 1.58;
+    }
+
+    .card-body ul {
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .callout {
+      background: var(--accent-rose-light);
+      border-left: 4px solid var(--accent-rose);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      color: var(--text-cocoa);
+      line-height: 1.55;
+    }
+
+    .source-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .inspector-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px dashed rgba(184, 125, 107, 0.55);
+      font-size: 12px;
+      color: var(--text-taupe);
+      flex-wrap: wrap;
+    }
+
+    .inspector-bar strong {
+      color: var(--accent-rose-dark);
+    }
+
+    /* 表格 */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    th, td {
+      padding: 8px 11px;
+      border-bottom: 1px solid var(--border-warm);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      background: var(--bg-card-alt);
+      color: var(--text-cocoa);
+      font-weight: 700;
+    }
+
+    tbody tr:hover {
+      background: rgba(184, 125, 107, 0.07);
+    }
+
+    tr.highlight-row td {
+      background: var(--accent-rose-light);
+      font-weight: 700;
+      color: var(--accent-rose-dark);
+    }
+
+    /* 互動長條圖 */
+    .bar-row {
+      display: grid;
+      grid-template-columns: 150px 1fr 110px;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .bar-row:hover {
+      background: rgba(184, 125, 107, 0.09);
+      transform: translateX(3px);
+    }
+
+    .bar-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .bar-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-cocoa);
+    }
+
+    .bar-track {
+      height: 14px;
+      background: var(--bg-card-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--accent-rose), var(--accent-gold));
+      border-radius: 999px;
+      transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bar-val {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-rose-dark);
+      text-align: right;
+    }
+
+    /* 互動甜甜圈圖與切換標籤 */
+    .tab-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tab-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-warm);
+      background: var(--bg-card);
+      color: var(--text-taupe);
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: var(--font-sans);
+    }
+
+    .tab-pill:hover {
+      border-color: var(--accent-rose);
+      color: var(--text-cocoa);
+    }
+
+    .tab-pill.active {
+      background: var(--accent-rose);
+      border-color: var(--accent-rose);
+      color: #FFFDF9;
+      font-weight: 600;
+    }
+
+    .donut-layout {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .donut-layout {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+    }
+
+    .legend-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px 14px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: var(--bg-cream);
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .legend-item:hover {
+      background: var(--accent-rose-light);
+    }
+
+    .legend-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--text-cocoa);
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .legend-pct {
+      font-weight: 700;
+      color: var(--accent-rose-dark);
+      white-space: nowrap;
+    }
+
+    /* 2x2 互動象限圖 */
+    .matrix-2x2 {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 24px 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+    }
+
+    .matrix-cell {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-warm);
+      border-radius: 12px;
+      padding: 13px 15px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .matrix-cell:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft);
+      border-color: var(--accent-rose);
+    }
+
+    .matrix-cell.highlight {
+      background: var(--accent-rose-light);
+      border-color: rgba(184, 125, 107, 0.5);
+    }
+
+    .matrix-cell.sage {
+      background: var(--accent-sage-light);
+      border-color: rgba(125, 140, 117, 0.45);
+    }
+
+    .matrix-axis {
+      position: absolute;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-rose-dark);
+      pointer-events: none;
+    }
+
+    .axis-top { top: 6px; left: 50%; transform: translateX(-50%); }
+    .axis-bottom { bottom: 6px; left: 50%; transform: translateX(-50%); }
+    .axis-left { left: 6px; top: 50%; transform: translateY(-50%) rotate(-90deg); }
+    .axis-right { right: 6px; top: 50%; transform: translateY(-50%) rotate(90deg); }
+
+    /* ==========================================================================
+       4. 底部控制列、浮動 Tooltip 與 62 頁縮圖總覽
+       ========================================================================== */
+    .slide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 24px;
+      border-top: 1px solid var(--border-warm);
+      background: rgba(250, 246, 240, 0.96);
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .footer-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .page-counter {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-cocoa);
+      min-width: 74px;
+      text-align: center;
+    }
+
+    .progress-track {
+      flex: 1;
+      max-width: 340px;
+      height: 6px;
+      background: var(--bg-card-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-rose), var(--accent-gold));
+      transition: width 0.28s ease;
+    }
+
+    .hint-text {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 768px) {
+      .hint-text, .chapter-nav {
+        display: none;
+      }
+    }
+
+    /* 浮動提示框 Tooltip */
+    .chart-tooltip {
+      position: fixed;
+      z-index: 999;
+      pointer-events: none;
+      background: rgba(61, 46, 39, 0.96);
+      color: #FFFDF9;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.45;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+      max-width: 280px;
+    }
+
+    .chart-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 62 頁縮圖總覽 Modal */
+    .overview-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(29, 20, 16, 0.72);
+      backdrop-filter: blur(5px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .overview-modal.open {
+      display: flex;
+    }
+
+    .overview-panel {
+      width: 100%;
+      max-width: 1120px;
+      max-height: 86vh;
+      background: var(--bg-cream);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-elevated);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .overview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border-warm);
+      background: var(--bg-card);
+    }
+
+    .overview-grid {
+      padding: 16px 20px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 10px;
+    }
+
+    .thumb-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+      font-family: var(--font-sans);
+    }
+
+    .thumb-card:hover {
+      border-color: var(--accent-rose);
+      transform: translateY(-2px);
+      background: var(--accent-rose-light);
+    }
+
+    .thumb-card.current {
+      border-color: var(--accent-rose);
+      box-shadow: 0 0 0 2px rgba(184, 125, 107, 0.35);
+    }
+
+    .thumb-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-rose);
+    }
+
+    .thumb-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-cocoa);
+      margin-top: 3px;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <div class="presentation-viewport">
+    <!-- 簡報主容器：使用 Fullscreen API 進入全螢幕並以 16:9 比例置中填滿 -->
+    <main class="slide-stage" id="presentationRoot" aria-label="花見小路品牌策略互動簡報">
+      <header class="slide-topbar">
+        <div class="brand-mini">
+          <span class="brand-dot"></span>
+          <span>花見小路 HANAMIKOJI｜品牌策略完整版（62頁）</span>
+        </div>
+
+        <nav class="chapter-nav" id="chapterNav" aria-label="章節快速導覽">
+          <button class="chapter-pill active" data-goto="0">封面</button>
+          <button class="chapter-pill" data-goto="1">總覽</button>
+          <button class="chapter-pill" data-goto="2">01 現況與市場</button>
+          <button class="chapter-pill" data-goto="8">02 定位與精神</button>
+          <button class="chapter-pill" data-goto="16">03 案例與競品</button>
+          <button class="chapter-pill" data-goto="21">04 客群與銷售</button>
+          <button class="chapter-pill" data-goto="39">05 產品與定位</button>
+          <button class="chapter-pill" data-goto="53">06 命名與路線圖</button>
+        </nav>
+
+        <div class="topbar-actions">
+          <button class="icon-btn" id="btnOverview" title="查看全部 62 頁縮圖 (G)">
+            <span>⊞ 總覽</span>
+          </button>
+          <button class="icon-btn primary" id="btnFullscreen" title="切換全螢幕簡報 (F / ESC)">
+            <span id="fsBtnLabel">⛶ 全螢幕</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="slide-viewport" id="slideViewport">
+        <div class="slide-inner" id="slideContent"></div>
+      </section>
+
+      <footer class="slide-footer">
+        <div class="footer-nav-group">
+          <button class="icon-btn" id="btnPrev" aria-label="上一頁">← 上一頁</button>
+          <span class="page-counter" id="pageCounter">1 / 62</span>
+          <button class="icon-btn" id="btnNext" aria-label="下一頁">下一頁 →</button>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="hint-text">方向鍵 / 滾輪 / 滑動翻頁・F 全螢幕・G 總覽</div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- 浮動數據提示框 -->
+  <div class="chart-tooltip" id="chartTooltip" role="tooltip"></div>
+
+  <!-- 62 頁縮圖總覽 Modal -->
+  <div class="overview-modal" id="overviewModal" role="dialog" aria-modal="true" aria-label="62 頁投影片總覽">
+    <div class="overview-panel">
+      <div class="overview-head">
+        <div>
+          <strong style="font-family:var(--font-serif);font-size:16px;">全部 62 頁投影片總覽</strong>
+          <span style="font-size:12px;color:var(--text-taupe);margin-left:8px;">點擊任一頁可直接跳轉</span>
+        </div>
+        <button class="icon-btn" id="btnCloseOverview">✕ 關閉</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================================================================
+         1. 1,200 份問卷互動資料集（第 24 頁使用）
+         ======================================================================== */
+      const surveyDatasets = {
+        gender: {
+          label: "01 性別分佈",
+          insight: "97.7% 為女性客群，品牌核心受眾高度聚焦女性日常行走需求。",
+          items: [
+            { name: "女性", pct: 97.7, color: "#B87D6B" },
+            { name: "男性", pct: 2.3, color: "#7A94AE" }
+          ]
+        },
+        age: {
+          label: "02 年齡區間",
+          insight: "35–44 歲（35.1%）與 25–34 歲（26.2%）、45–54 歲（25.1%）合計逾 86%，35y+ 為主力。",
+          items: [
+            { name: "35–44 歲", pct: 35.1, color: "#B87D6B" },
+            { name: "25–34 歲", pct: 26.2, color: "#C89B63" },
+            { name: "45–54 歲", pct: 25.1, color: "#7D8C75" },
+            { name: "55 歲以上", pct: 10.2, color: "#7A94AE" },
+            { name: "18–24 歲", pct: 3.2, color: "#B5ACA6" }
+          ]
+        },
+        marriage: {
+          label: "03 婚姻狀態",
+          insight: "未婚占 50.3%，已婚有孩子占 29.7%，已婚無孩子占 19.2%，生活情境多元。",
+          items: [
+            { name: "未婚", pct: 50.3, color: "#B87D6B" },
+            { name: "已婚有孩子", pct: 29.7, color: "#C89B63" },
+            { name: "已婚（無孩子）", pct: 19.2, color: "#7D8C75" }
+          ]
+        },
+        income: {
+          label: "04 月收入水準",
+          insight: "3–5 萬元（45.5%）與 5–8 萬元（28.5%）為主，重視高質感、實穿與聰明消費。",
+          items: [
+            { name: "3–5 萬元", pct: 45.5, color: "#B87D6B" },
+            { name: "5–8 萬元", pct: 28.5, color: "#C89B63" },
+            { name: "3 萬元以下", pct: 15.6, color: "#7D8C75" },
+            { name: "8–12 萬元", pct: 7.0, color: "#7A94AE" },
+            { name: "12 萬元以上", pct: 3.4, color: "#B5ACA6" }
+          ]
+        },
+        city: {
+          label: "05 居住縣市",
+          insight: "雙北（新北市 25.3% + 台北市 21.3%）合計 46.6%，高步行頻率與多雨氣候為重要情境。",
+          items: [
+            { name: "新北市", pct: 25.3, color: "#B87D6B" },
+            { name: "台北市", pct: 21.3, color: "#C89B63" },
+            { name: "台中/彰化/南投", pct: 13.6, color: "#7D8C75" },
+            { name: "高雄/屏東/澎湖", pct: 12.2, color: "#9C8DB8" },
+            { name: "桃園/新竹/苗栗", pct: 11.9, color: "#7A94AE" },
+            { name: "雲林/嘉義/台南", pct: 9.2, color: "#D49A7A" },
+            { name: "基宜花東", pct: 4.4, color: "#B5ACA6" },
+            { name: "港澳與海外", pct: 2.2, color: "#E2BEB8" }
+          ]
+        },
+        firstBuy: {
+          label: "06 第一次購買時間",
+          insight: "1–2 年前（28.8%）、現在才第一次（26.9%）與今年買的（26.2%）顯示新舊客交替與召回空間。",
+          items: [
+            { name: "1–2 年前", pct: 28.8, color: "#B87D6B" },
+            { name: "現在才是第一次", pct: 26.9, color: "#C89B63" },
+            { name: "今年買的", pct: 26.2, color: "#7D8C75" },
+            { name: "3–5 年前", pct: 12.9, color: "#7A94AE" },
+            { name: "6 年以上", pct: 4.6, color: "#B5ACA6" }
+          ]
+        },
+        job: {
+          label: "07 職業類型",
+          insight: "上班族（49.9%）占近半，其次為教育相關（15.3%）、醫療/護理/照護（8.9%）與家管（7.9%）。",
+          items: [
+            { name: "上班族", pct: 49.9, color: "#B87D6B" },
+            { name: "教育相關", pct: 15.3, color: "#C89B63" },
+            { name: "醫療/護理/照護", pct: 8.9, color: "#7D8C75" },
+            { name: "家管", pct: 7.9, color: "#7A94AE" },
+            { name: "服務業", pct: 6.2, color: "#9C8DB8" },
+            { name: "自由工作者", pct: 5.7, color: "#B5ACA6" }
+          ]
+        },
+        buyCount: {
+          label: "08 近三年購買數量",
+          insight: "購買 2–4 雙占 33.7%，10 雙以上鐵粉占 23.8%，若老客回購信任提升具高度成長潛力。",
+          items: [
+            { name: "2–4 雙", pct: 33.7, color: "#B87D6B" },
+            { name: "10 雙以上（鐵粉）", pct: 23.8, color: "#C89B63" },
+            { name: "1 雙", pct: 23.3, color: "#7D8C75" },
+            { name: "5–9 雙", pct: 13.3, color: "#7A94AE" }
+          ]
+        }
+      };
+
+      /* ========================================================================
+         2. 完整 62 頁簡報資料（100% 對應 PDF 第 1 至第 62 頁）
+         ======================================================================== */
+      const slidesData = [
+        {
+          type: "cover",
+          eyebrow: "ABBY CC STUDIO / BRAND STRATEGY  2026.12",
+          title: "花見小路｜品牌策略整理",
+          subtitle: "從文創花布鞋，走向女性日常舒適美學鞋履｜品牌現況・市場環境・定位策略・客群洞察・產品規劃・發展路徑",
+          meta: "策略提案簡報（依品牌策略初版資料整理）・策略提案人：Abby・完整 62 頁"
+        },
+        {
+          eyebrow: "OVERVIEW",
+          title: "本次策略整理，聚焦六個核心問題",
+          subtitle: "建立品牌內外一致的理解與溝通方向，讓經營、品牌、商品、行銷、門市朝同一方向執行。",
+          cards: [
+            { num: "01 現況", title: "品牌目前面臨什麼問題？", body: "成長動能尋求新起點、內外認知斷裂，以及日常經營的自然發散與半刻意。" },
+            { num: "02 市場", title: "消費環境與鞋履需求如何改變？", body: "從 2013 走向 2027，文創熱度變化、疫情後收斂，電商與通路規則演變。" },
+            { num: "03 客群", title: "我們優先服務哪些女性？", body: "以 1,200 份問卷與銷售數據為基礎，從年齡標籤走進女性真實生活情境。" },
+            { num: "04 定位", title: "消費者為什麼選擇我們？", body: "卡位「日常舒適 × 特色小眾」交會點，成為日常下意識就穿出門的鞋。" },
+            { num: "05 產品", title: "如何把品牌承諾做進商品？", body: "從材質與工法名詞，轉譯為輕量貼地、好走耐磨與花布拼接的穿著利益。" },
+            { num: "06 發展", title: "短、中、長期如何推進？", body: "先固本對焦、再擴散驗證、後放大影響力，搭配 2027 前 12 個月行動路線圖。" }
+          ]
+        },
+        {
+          eyebrow: "01 / CONTEXT",
+          title: "品牌已經營運多年，下一階段需要重新對焦",
+          subtitle: "策略任務：重新建立品牌內外一致的理解與溝通方向。",
+          cards: [
+            { tag: "01 成長動能", title: "尋找新的成長動能", body: "品牌已營運一段時間，需重新盤點核心優勢與下一階段成長引擎。" },
+            { tag: "02 認知斷裂", title: "內外認知不完全一致", body: "線上線下視覺、品牌概念、目標族群與團隊理解存在落差。" },
+            { tag: "03 自然發散 / 半刻意", title: "累積多元詮釋", body: "日常經營自然發展並累積不同解讀，需收斂為共同語言。" }
+          ],
+          callout: "我們要整合的不是個人創意，而是讓經營、品牌、商品、行銷、門市朝同一個方向執行——從各自詮釋，走向共同語言。"
+        },
+        {
+          eyebrow: "01 / CONTEXT",
+          title: "2013 年創業環境，已不同於即將到來的 2027 年",
+          subtitle: "不能只用創業初期有效的理由，說服今天的消費者。",
+          cards: [
+            { title: "文創熱度演變", body: "市場對文創商品的關注與消費熱度已有明顯變化。" },
+            { title: "疫情後消費收斂", body: "經歷疫情後，消費與生活選擇再次收斂，更重視實用與安心。" },
+            { title: "鞋履需求調整", body: "民眾對鞋子的選擇與觀念隨生活型態、工作型態與氣候季節調整。" }
+          ]
+        },
+        {
+          eyebrow: "01 / CONTEXT",
+          title: "這兩年網路銷售已回穩回溫：電子購物及郵購業營業額",
+          subtitle: "資料：經濟部統計；115 年 Q1–Q3 合計與年增率為整理（上年同期 344,800,514 千元）。",
+          bars: [
+            { label: "115年 Q1-Q3 合計", pct: 100, val: "371,542,976 千元 (+7.76%)" },
+            { label: "114年 Q4", pct: 85, val: "137,882,117 千元 (+2.05%)" },
+            { label: "115年 Q2", pct: 77, val: "124,759,939 千元 (+8.16%)" },
+            { label: "115年 Q3", pct: 76, val: "124,469,999 千元 (+7.29%)" },
+            { label: "115年 Q1", pct: 75, val: "122,313,038 千元 (+7.82%)" }
+          ],
+          table: {
+            headers: ["年 / 季", "營業額 (千元)", "年增率 (%)", "年 / 季", "營業額 (千元)", "年增率 (%)"],
+            rows: [
+              ["115年 Q3", "124,469,999", "7.29%", "114年 Q3", "116,015,412", "7.48%"],
+              ["115年 Q2", "124,759,939", "8.16%", "114年 Q2", "115,346,966", "4.45%"],
+              ["115年 Q1", "122,313,038", "7.82%", "114年 Q1", "113,438,136", "0.14%"],
+              ["114年 Q4", "137,882,117", "2.05%", "115年 Q1-Q3", "371,542,976", "7.76%"]
+            ],
+            highlightLast: true
+          }
+        },
+        {
+          eyebrow: "01 / CONTEXT",
+          title: "富邦媒（momo）單季營收與營業利益（億元）",
+          subtitle: "電商指標平台在 2025–2026 年維持穩健營收與營業利益表現。",
+          bars: [
+            { label: "2025Q4 營收", pct: 100, val: "317 億元（營益 11.50 億）" },
+            { label: "2026Q2 營收", pct: 85, val: "271 億元（營益 7.93 億）" },
+            { label: "2026Q1 營收", pct: 84, val: "266 億元（營益 7.88 億）" },
+            { label: "2026Q3 營收", pct: 83, val: "263 億元（營益 7.17 億）" }
+          ],
+          table: {
+            headers: ["季度", "2026Q3", "2026Q2", "2026Q1", "2025Q4", "2025Q3", "2025Q2", "2025Q1"],
+            rows: [
+              ["營業收入（億元）", "263", "271", "266", "317", "246", "260", "264"],
+              ["營業利益（億元）", "7.17", "7.93", "7.88", "11.50", "6.45", "7.73", "7.86"]
+            ]
+          }
+        },
+        {
+          eyebrow: "01 / CONTEXT",
+          title: "富邦媒 8454 2026 年法說會：momo 電商 GMV 年增率逐季攀升",
+          subtitle: "資料來源：富邦媒 / 數位時代；台灣電子購物業 Q3 年增 7.3%（經濟部銷售額）。",
+          bars: [
+            { label: "2026 第一季 GMV 年增", pct: 46, val: "5.3%" },
+            { label: "2026 第二季 GMV 年增", pct: 62, val: "7.1%" },
+            { label: "2026 第三季 GMV 年增", pct: 100, val: "11.4%" }
+          ],
+          callout: "線上通路動能逐季回升，顯示數位通路與品牌自有溝通仍是重要成長舞台。"
+        },
+        {
+          eyebrow: "01 / MARKET",
+          title: "市場觀察：通路與品牌案例，都是策略參照",
+          subtitle: "市場資訊是背景，品牌定位才是選擇的依據。",
+          cards: [
+            { title: "電商平台與促銷節點", body: "MOMO、PChome、蝦皮；雙 11 等大型促銷節點。需思考如何建立不只依賴促銷的長期價值。" },
+            { tag: "B 型企業 / 綠藤生機", title: "Business as a Force for Good", body: "Best for the World——以企業影響力與永續價值作為品牌價值的一環。" }
+          ]
+        },
+        {
+          eyebrow: "02 / POSITIONING",
+          title: "品牌規模不同，定位精準度也應不同",
+          subtitle: "規模判斷包含：企業規模、資本額、可投入行銷資源與品牌社群力。",
+          cards: [
+            { title: "大型品牌", bullets: ["可採較大的市場定位", "範圍廣、涵蓋性高", "客群輪廓相對寬泛（如 40–60 歲女性）"] },
+            { tone: "rose", title: "中小型品牌", bullets: ["建議從精準定位出發", "範圍較小、單點切入", "客群需求與生活情境要具體清晰"] }
+          ]
+        },
+        {
+          eyebrow: "02 / INTERNAL ALIGNMENT",
+          title: "品牌內部對品牌的理解，存在不同切入點",
+          subtitle: "需要整合的不是個人創意，而是建立共同的品牌核心，讓不同工作角色朝同一方向執行。",
+          cards: [
+            { title: "經營者視角", body: "照顧、安全，以及不被定義的女性。" },
+            { title: "品牌視角", body: "女性品牌、生活美學與日常需求。" },
+            { title: "商品視角", body: "鞋款、花布、材質、工藝與產品特色。" },
+            { title: "行銷視角", body: "社群、內容、品牌溝通與市場辨識。" }
+          ],
+          callout: "核心方向：從各自詮釋，走向共同語言。"
+        },
+        {
+          eyebrow: "02 / BRAND IDEA",
+          title: "品牌精神討論（Irene）：從女性關懷與生活感受出發",
+          subtitle: "商品支持生活與文化滋養生活，讓女性對生活產生興致。",
+          cards: [
+            { title: "生活與文化滋養", bullets: ["商品支持生活＆文化滋養生活", "文學・藝術・美感"] },
+            { tone: "alt", title: "生命力與日常智慧", bullets: ["幽默・想像力・生活智慧", "讓女性對生活產生興致"] }
+          ]
+        },
+        {
+          eyebrow: "02 / BRAND IDEA",
+          title: "品牌精神討論（12/8 更新）：Dear Her",
+          subtitle: "從女性關懷出發而非從鞋款出發；為她而做，用愛設計（Made for Her, Designed with Love）。",
+          cards: [
+            { tone: "rose", title: "核心主張與客群", bullets: ["以 38 歲以上女性為核心的生活美學舒適鞋履品牌", "以生活需求而非年齡標籤理解女性", "讓女性在每一個生命階段，都能自在而美好地行走"] },
+            { title: "既有品牌資產", bullets: ["花布與自然美學", "製鞋經驗", "舒適日常鞋履及顧客關係"] }
+          ]
+        },
+        {
+          eyebrow: "02 / BRAND IDEA",
+          title: "品牌精神討論（Lamy）：照顧、安全與不被定義",
+          subtitle: "從經營者觀點出發，看見多元而包容的女性樣貌。",
+          cards: [
+            { title: "照顧＆安全", body: "經營者的觀點：給予穿著時的安心與照顧。" },
+            { tone: "sage", title: "40y–70y 不被定義的女性", body: "各種模樣的女性（多元、包容），不被單一框架限制。" }
+          ]
+        },
+        {
+          eyebrow: "02 / BRAND IDEA",
+          title: "品牌再造四個等級（點擊象限查看詳情）",
+          subtitle: "依變動範圍與核心戰略改變程度（Strategic Shift）評估調整幅度。",
+          cards: []
+        },
+        {
+          eyebrow: "02 / BRAND IDEA",
+          title: "品牌載體｜定位思考：從商品條件，轉向消費者在意的價值",
+          subtitle: "橫軸：平價 日常 大眾 ↔ 高奢 精品 輕奢｜縱軸：機能/功能、場合、價格、附加價值。",
+          cards: [
+            { title: "機能 / 功能 ＆ 場合", body: "理解穿著者真實走動、通勤、日常與生活場域需求。" },
+            { tone: "alt", title: "價格 ＆ 附加價值", body: "不只比單價，更建立讓消費者有感且願意認同的附加價值。" }
+          ]
+        },
+        {
+          eyebrow: "02 / BRAND ASSETS",
+          title: "既有資產值得保留，但不必成為唯一標籤",
+          subtitle: "策略方向：保留資產，鬆綁限制；讓品牌價值不被單一材質、產地或工法綁住。",
+          cards: [
+            { title: "花布與自然美學", body: "累積品牌辨識度與獨特視覺。" },
+            { title: "製鞋經驗", body: "長期製鞋經驗與產品 know-how。" },
+            { title: "顧客關係", body: "舒適日常鞋履與既有顧客信任。" }
+          ]
+        },
+        {
+          eyebrow: "03 / BRAND CASE",
+          title: "案例一｜VIVAIA：場合（都會女性）、附加價值（環保、不磨腳）",
+          subtitle: "使命：把舒適帶進日常每一步，讓風格與舒適並存。",
+          cards: [
+            { title: "目標族群與生活場景", bullets: ["目標族群：都會女性、通勤族、重視永續的消費者", "生活場景：咖啡廳、通勤地鐵、旅行漫步等真實情境"] },
+            { tone: "rose", title: "核心利益與品牌啟示", bullets: ["核心利益：舒適、不磨腳、環保，兼顧外型與機能", "以 3D Knit Technology 與寶特瓶材質融入永續", "啟示：痛點要清楚｜顏值與功能兼顧｜永續要成為可感知的利益"] }
+          ]
+        },
+        {
+          eyebrow: "03 / BRAND CASE",
+          title: "案例二（上）｜Onitsuka Tiger：機能（運動鞋）、附加價值（精品工藝細節）",
+          subtitle: "卡位在「日式工藝 × 都會時尚」的獨特交會點。",
+          cards: [
+            { title: "目標族群", body: "對穿搭有敏銳度、重視品牌故事與設計細節的 20–40 歲都市男女與潮流愛好者。" },
+            { tone: "alt", title: "核心利益與生活場景", bullets: ["區別於純機能跑鞋與純街頭滑板鞋", "場景：週末城市漫步、出國自由行一天走兩萬步、日常 Smart Casual"] }
+          ]
+        },
+        {
+          eyebrow: "03 / BRAND CASE",
+          title: "案例二（下）｜Onitsuka Tiger 品牌啟示",
+          subtitle: "創立於 1949 年，融合日本傳統工藝與現代時尚。",
+          cards: [
+            { title: "職人精神與跨界合作", body: "從鞋款延伸至服飾與配件，以日本職人精神與細膩工藝打造新奢華感。" },
+            { tone: "rose", title: "案例啟示", body: "商品不只是一雙鞋，透過跨界與細節建立功能之外可被記住的附加價值。" }
+          ]
+        },
+        {
+          eyebrow: "03 / COMPETITION",
+          title: "品牌競品與相似品牌象限分析（點擊象限查看詳情）",
+          subtitle: "掌握市場品牌分布，解析競爭格局與品牌定位機會。",
+          cards: []
+        },
+        {
+          eyebrow: "03 / COMPETITION",
+          title: "競品觀察：品牌需要找到自己的交會位置",
+          subtitle: "目標不是成為另一個同類品牌，而是找到交會點。",
+          cards: [
+            { title: "國際運動休閒品牌", body: "Converse、Vans、Keds、Superga、Skechers、ECCO、HOKA、New Balance。" },
+            { tone: "alt", title: "台灣在地舒適鞋", body: "D+AF、Ann'S、Grace Gift、阿瘦皮鞋、La new、DK 呼吸鞋等。" },
+            { tone: "rose", title: "文創與小眾設計", body: "林果良品、HTHREE、SOU・SOU 等。" }
+          ]
+        },
+        {
+          eyebrow: "04 / STRATEGIC DIRECTION",
+          title: "顧問建議：從「一群女性的創作」走向「為了女性的製作」",
+          subtitle: "以 Dear Her 為核心，讓商品回應女性生活，而非只講產品背景。",
+          cards: [
+            { title: "從女性關懷出發", body: "理解女性真實生活與身體需求，而不是先從鞋款或年齡切入。" },
+            { tone: "rose", title: "做一雙自己也會穿、也認同的鞋", body: "不舒服，自己就不會穿。" }
+          ]
+        },
+        {
+          eyebrow: "04 / STRATEGIC DIRECTION",
+          title: "現況再一次聚焦",
+          subtitle: "結合問卷洞察、通路結構與品牌資產，重新校準溝通與商品策略。",
+          cards: [
+            { title: "聚焦核心受眾與日常痛點", body: "回到女性真實日常步行與穿著情境，避免分散資源。" },
+            { tone: "sage", title: "連結通路與產品結構", body: "讓門市、官網與商品定位互相支撐，放大既有優勢。" }
+          ]
+        },
+        {
+          eyebrow: "04 / CUSTOMER",
+          title: "1,200 份問卷回饋（點擊下方維度切換互動圖表）",
+          subtitle: "涵蓋性別、年齡、婚姻、月收入、居住縣市、首次購買時間、職業與近三年購買數量。",
+          cards: []
+        },
+        {
+          eyebrow: "04 / CUSTOMER",
+          title: "理解女性真實的身體樣貌，而不是要求她符合鞋款",
+          subtitle: "從照顧、安全與包容出發，讓鞋履真正服務穿著者。",
+          cards: [
+            { title: "從需求而非年齡劃線", body: "不以單一身形或年齡定義女性。" },
+            { tone: "rose", title: "擁抱真實身體樣貌", body: "小腹、肉肉腳、福泰身形、拇指外翻等真實需求皆應被理解與接納。" }
+          ]
+        },
+        {
+          eyebrow: "04 / CUSTOMER",
+          title: "更深一步思考 / 用製程定義品牌的風險？",
+          subtitle: "鬆綁單一產品標籤＝避免品牌陷入刻板印象的雙面刃。",
+          cards: [
+            { title: "不再只以背景定義品牌", bullets: ["製作技術與產地可能移轉", "工廠可能退休，主力產品線未必全為自行工廠", "不一定全面使用日本布料"] },
+            { tone: "alt", title: "策略提醒", body: "鬆綁標籤是雙面刃，需同步建立更穩固的品牌價值與利益溝通。" }
+          ]
+        },
+        {
+          eyebrow: "04 / CUSTOMER",
+          title: "更深一步思考 / 可不可以使用日本花布？",
+          subtitle: "可以使用，但不是必要元素，更像選配與特色元素。",
+          cards: [
+            { title: "花布定位調整", body: "可作為特色選項，但需思考更多布料加入，避免單一元素綁定單一價值感。" },
+            { tone: "rose", title: "創作者系列可能", body: "台灣的創作者系列可成為特別商品性加入的亮點。" }
+          ]
+        },
+        {
+          eyebrow: "04 / CUSTOMER",
+          title: "更深一步思考 / 商品價值跟加硫鞋？",
+          subtitle: "顧客知不知道加硫鞋不重要，重點是加硫鞋帶來的消費者 Benefit。",
+          cards: [
+            { title: "價值來源轉移", body: "以往可能依賴「限量花布」，鬆綁後需明確回答後續能給客人的價值感在哪裡。" },
+            { tone: "sage", title: "消費者 Benefit 轉譯", body: "特別堅固、特別柔軟，或守護台灣文化價值等可感知好處。" }
+          ]
+        },
+        {
+          eyebrow: "04 / CUSTOMER",
+          title: "更深一步思考 / 獨特立足點？",
+          subtitle: "將抽象大字濃縮成下一層更具體的客觀內容與差異立足點。",
+          cards: [
+            { title: "具體化抽象詞彙", body: "例如美學由來是否來自篩選後的布料？文化內涵具體指什麼？" },
+            { tone: "alt", title: "四維立足座標", bullets: ["日常 / 非機能", "大眾 / 非精品", "獨特 / 非潮流性", "附加價值 / 自身出發"] }
+          ]
+        },
+        {
+          eyebrow: "04 / CUSTOMER",
+          title: "Dig it out... 35+ 的女性在乎 / 在意什麼？",
+          subtitle: "從生活、生理、心理情境理解 TA 在乎的事。",
+          cards: [
+            { title: "生活與家庭情境", bullets: ["照顧孩子、處理家務，或下班後只想放懶", "關注下一代與生活相關議題（如營養午餐等延伸聯想）"] },
+            { tone: "rose", title: "穿著與保養痛點", bullets: ["比起穿搭話題，更在意如何快速清潔保養", "希望有風格但不陳舊", "「不用綁帶的綁帶鞋」造型、北部多雨的防水機能"] }
+          ]
+        },
+        {
+          eyebrow: "04 / CUSTOMER",
+          title: "Dig it out... 買鞋的消費者在意什麼？",
+          subtitle: "鞋子的本質——合理使用期間為關鍵。",
+          cards: [
+            { title: "身形與通路觀察", bullets: ["主力含 55–70kg 之間女性，鞋底易耗損（體重與步行因素）", "雙北為主力消費城市，步行機率高", "華山近三個月鞋扣與襪子占現場營收約 20%"] },
+            { tone: "alt", title: "品類趨勢觀察", bullets: ["花布鞋占營收 50% 需注意是衰退到 50% 而非成長到 50%", "宏觀趨勢：拖鞋成長、雨靴衰退"] }
+          ]
+        },
+        {
+          eyebrow: "04 / CUSTOMER",
+          title: "近 10 年銷售（2016–2026）｜主力商品數量占比 68% → 28%",
+          subtitle: "品項擴張後主力數量占比稀釋，需重新聚焦核心品類（鞋墊數據已排除鞋內自用數量）。",
+          bars: [
+            { label: "106.10–107.9 月 花布鞋", pct: 100, val: "14,235 雙" },
+            { label: "107.10–108.9 月 花布鞋", pct: 95, val: "13,595 雙" },
+            { label: "108.10–109.9 月 花布鞋", pct: 84, val: "11,908 雙" },
+            { label: "114.10–115.9 月 花布鞋", pct: 44, val: "6,248 雙（單月小計 32,239）" }
+          ],
+          table: {
+            headers: ["期間", "花布鞋", "素色鞋", "拖鞋", "鞋墊", "針線房", "單月小計"],
+            rows: [
+              ["114.10–115.9月", "6,248", "2,843", "9,605", "5,529", "2,940", "32,239"],
+              ["111.10–112.9月", "6,446", "3,930", "9,280", "4,082", "1,114", "30,617"],
+              ["108.10–109.9月", "11,908", "3,456", "7,333", "3,782", "5,273", "35,931"],
+              ["106.10–107.9月", "14,235", "1,569", "582", "1,751", "1,252", "23,001"]
+            ]
+          }
+        },
+        {
+          eyebrow: "04 / CUSTOMER",
+          title: "近 1 年官網銷售｜主力商品數量占比 39.32%｜營業額占比 66.06%",
+          subtitle: "114.10–115.9 月銷售金額合計 2,649,852 元；114.10–115.11 銷售數量小計 2,742。",
+          bars: [
+            { label: "花布鞋 營收占比", pct: 100, val: "52.20%（1,383,101 元）" },
+            { label: "素色鞋 營收占比", pct: 27, val: "13.86%（367,382 元）" },
+            { label: "拖鞋 營收占比", pct: 22, val: "11.26%（298,342 元）" },
+            { label: "雨靴 營收占比", pct: 20, val: "10.23%（270,980 元）" }
+          ],
+          table: {
+            headers: ["品類", "花布鞋", "素色鞋", "拖鞋", "雨靴", "鞋墊", "皮鞋", "針線房"],
+            rows: [
+              ["114.10–115.11 數量", "859", "219", "883", "123", "178", "68", "105"],
+              ["114.10–115.9 金額(元)", "1,383,101", "367,382", "298,342", "270,980", "44,240", "130,180", "64,150"],
+              ["營業額占比", "52.20%", "13.86%", "11.26%", "10.23%", "1.67%", "4.91%", "2.42%"]
+            ]
+          }
+        },
+        {
+          eyebrow: "04 / CUSTOMER",
+          title: "2026 華山銷售｜主力商品鞋數量占比 14.60%｜營業額占比 44.08%",
+          subtitle: "華山 115 年品類總覽：銷售數量合計 13,670，營業額合計 6,294,253 元。",
+          bars: [
+            { label: "花布鞋 營業額占比", pct: 100, val: "44.08%（2,774,680 元）" },
+            { label: "牛頭 營業額占比", pct: 28, val: "12.48%（785,454 元）" },
+            { label: "鞋扣/襪子 營業額占比", pct: 28, val: "12.34%（776,515 元）" },
+            { label: "針線房 營業額占比", pct: 23, val: "10.07%（633,984 元）" }
+          ],
+          table: {
+            headers: ["商品類別", "銷售數量", "數量占比", "營業額 (元)", "營業額占比"],
+            rows: [
+              ["花布鞋", "1,996", "14.60%", "2,774,680", "44.08%"],
+              ["鞋扣/襪子", "6,012", "43.98%", "776,515", "12.34%"],
+              ["鞋器具", "2,166", "15.84%", "412,928", "6.56%"],
+              ["針線房", "1,396", "10.21%", "633,984", "10.07%"],
+              ["拖鞋", "1,039", "7.60%", "368,360", "5.85%"],
+              ["牛頭 / 雨靴 / 厚底", "1,061", "7.77%", "1,327,786", "21.10%"]
+            ]
+          }
+        },
+        {
+          eyebrow: "04 / CUSTOMER",
+          title: "2026 林百貨銷售｜主力商品鞋數量占比 21.86%｜營業額占比 57.93%",
+          subtitle: "林百貨 115 年品類總覽：銷售數量合計 8,056，營業額合計 4,589,408 元。",
+          bars: [
+            { label: "花布鞋 營業額占比", pct: 100, val: "57.93%（2,658,845 元）" },
+            { label: "拖鞋 營業額占比", pct: 41, val: "23.99%（1,101,113 元）" },
+            { label: "鞋器具 營業額占比", pct: 11, val: "6.62%（303,652 元）" },
+            { label: "厚底鞋 營業額占比", pct: 7, val: "3.89%（178,382 元）" }
+          ],
+          table: {
+            headers: ["商品類別", "銷售數量", "數量占比", "營業額 (元)", "營業額占比"],
+            rows: [
+              ["花布鞋", "1,761", "21.86%", "2,658,845", "57.93%"],
+              ["拖鞋", "2,944", "36.54%", "1,101,113", "23.99%"],
+              ["鞋器具", "2,315", "28.74%", "303,652", "6.62%"],
+              ["鞋扣/襪子", "575", "7.14%", "75,413", "1.64%"],
+              ["針線房", "300", "3.72%", "108,108", "2.36%"],
+              ["厚底鞋 / 雨靴 / 牛頭", "161", "2.00%", "342,277", "7.46%"]
+            ]
+          }
+        },
+        {
+          eyebrow: "04 / CUSTOMER",
+          title: "更深一步思考：三通路結構與成長潛力推估",
+          subtitle: "從數量占比與營收貢獻落差看見結構優化空間。",
+          bars: [
+            { label: "林百貨結構成長推估", pct: 100, val: "+293.2%（約 3.93 倍）" },
+            { label: "華山結構成長推估", pct: 97, val: "+286.6%（約 3.87 倍）" },
+            { label: "官網結構成長推估", pct: 82, val: "+240.5%（約 3.41 倍）" }
+          ],
+          cards: [
+            { title: "現況數據對照", bullets: ["林百貨：數量占 21.86%｜營業額占 57.93%", "華山：數量占 14.60%｜營業額占 44.08%", "官網：數量占 39.32%｜營業額占 66.06%", "2016–2026：主力數量占比由 68% 降至 28%"] },
+            { tone: "rose", title: "推估試想提醒", body: "上述倍數為結構聚焦推估試想，實際落地仍需搭配產品耐用度提升、庫存與通路節奏。" }
+          ]
+        },
+        {
+          eyebrow: "04 / CUSTOMER",
+          title: "客群策略：先穩住既有主力，再向外擴散",
+          subtitle: "策略估計老客回購信任重建至少有 20% 營業額成長空間（20% 老客人 → 40% 老客人）。",
+          cards: [
+            { title: "現有主力客群｜35 歲以上", body: "需要寬鬆感的女性與主婦族群。重視舒適、質感與自身認同，在意實穿與聰明消費。" },
+            { tone: "rose", title: "未來優先客群｜28–52 歲向上向下擴散", bullets: ["28–32 歲：能自然穿進辦公室，不顯突兀", "52 歲以上：追求穿著紮實與安定", "重新建立流失老顧客對商品耐用度的信任"] }
+          ]
+        },
+        {
+          eyebrow: "04 / CUSTOMER INSIGHT",
+          title: "客群洞察：從年齡，走進她每天的生活情境",
+          subtitle: "商品細節機會：免綁帶設計、防潑水通勤需求、北部多雨情境與方便清潔保養。",
+          cards: [
+            { title: "日常與家庭情境", body: "照顧孩子、處理家務、下班後想放鬆，或只是穿出門倒垃圾、拿蝦皮。" },
+            { tone: "alt", title: "風格與保養需求", body: "比起穿搭話題，更在意快速清潔保養；希望有風格但不顯陳舊或過度費心。" }
+          ]
+        },
+        {
+          eyebrow: "04 / CUSTOMER INSIGHT",
+          title: "心智占領點：日常想穿得舒服，又不想太隨便",
+          subtitle: "「不想穿拖鞋太隨便，也不想穿上班鞋那麼不舒服。」",
+          cards: [
+            { title: "套了就出門", body: "不用花太多心思搭配，日常生活中下意識就會穿出門。" },
+            { tone: "rose", title: "有小用心", body: "有風格、不撞款，但不過度張揚。" },
+            { tone: "sage", title: "日常舒適", body: "兼顧通勤、步行與日常生活的貼心腳感。" }
+          ]
+        },
+        {
+          eyebrow: "05 / PRODUCT",
+          title: "產品價值：把抽象形容，轉成具體消費者利益",
+          subtitle: "不只說花布、真皮鞋墊、台灣製造；更要說清楚它為顧客帶來什麼好處。",
+          cards: [
+            { title: "輕量貼地", body: "讓穿著者感受到輕盈、自然的腳感。" },
+            { tone: "alt", title: "好走耐磨", body: "回應日常步行與長時間穿著需求。" },
+            { tone: "rose", title: "花布拼接", body: "讓特色材質更融入日常穿搭，而非限制搭配。" }
+          ]
+        },
+        {
+          eyebrow: "05 / PRODUCT",
+          title: "產品背景可以保留，但不該綁住品牌未來",
+          subtitle: "商品價值要能超越「限量花布」單一賣點。",
+          cards: [
+            { tone: "sage", title: "可以保留", body: "日本花布可以是特色選項；台灣工藝與製鞋經驗可以持續累積。" },
+            { title: "需要鬆綁", body: "產地、工廠、布料來源與製程可能改變，不宜成為唯一承諾；可思考更多布料與材質。" }
+          ]
+        },
+        {
+          eyebrow: "05 / PRODUCT",
+          title: "產品溝通：顧客不必懂工法，但要懂得利益",
+          subtitle: "產品溝通應從專業名詞，轉成穿著者能感受到的結果。",
+          cards: [
+            { title: "工法轉譯", body: "顧客知不知道加硫鞋不重要，重要的是能否理解它帶來的堅固、柔軟等實際利益。" },
+            { tone: "rose", title: "耐用信任", body: "鞋底耗損與合理使用期間是關鍵，需回應不同體重與步行情境。" }
+          ]
+        },
+        {
+          eyebrow: "04 / STRATEGIC DIRECTION",
+          title: "35y+ 需要寬鬆感的 女性日常鞋",
+          subtitle: "「日常生活中，不知不覺就選擇穿出門的鞋。」／「日常生活中，下意識就穿出門的鞋。」",
+          cards: [
+            { tone: "rose", title: "核心定位句", body: "陪伴 35y+ 需要寬鬆感的女性，在日常通勤、散步與生活片段中自然穿出門的舒適鞋。" }
+          ]
+        },
+        {
+          eyebrow: "03 / COMPETITION",
+          title: "結案書：五大提問",
+          subtitle: "貫穿品牌策略與中長期規劃的五大核心命題。",
+          cards: [
+            { num: "一", title: "品牌內核與使命", body: "我是誰？為何存在？" },
+            { num: "二", title: "目標客群與生活情境", body: "我為誰服務？" },
+            { num: "三", title: "市場定位與差異化心智", body: "憑什麼選我？" },
+            { num: "四", title: "產品價值重塑與命名評估", body: "用什麼載體兌現承諾？" },
+            { num: "五", title: "中長期策略藍圖與資源取捨", body: "未來 5～10 年怎麼走？" }
+          ]
+        },
+        {
+          eyebrow: "04 / STRATEGIC DIRECTION",
+          title: "顧問收斂：從「一群女性的創作」走向「為了女性的製作」",
+          subtitle: "35y+ 需要寬鬆感的「女性日常鞋」。",
+          cards: [
+            { tone: "rose", title: "收斂核心", body: "把焦點從創作者自我表達，轉向真正貼近女性日常與身體需求的製作。" }
+          ]
+        },
+        {
+          eyebrow: "05 / MARKET SIGNALS",
+          title: "Q1. 我是誰？為何存在？",
+          subtitle: "品牌使命、願景與核心價值觀／個性。",
+          cards: [
+            { title: "品牌使命（Mission）", body: "以照顧＆關懷女性的需求為出發點，打造女性的「日常」又「獨特」的平底舒適鞋。" },
+            { tone: "alt", title: "品牌願景（Vision）", body: "成為台灣女性日常穿著的平底鞋指標性品牌，主要攻佔 32–48 歲族群，延展到亞洲相似氣候國家。" },
+            { tone: "rose", title: "核心價值觀與個性", bullets: ["價值觀：比起外在炫目，更重視內在舒適安定的自我探索家", "個性：不隨波逐流的生活實踐者，緩慢但有自己的步伐，「微職人個性」（小固執的蝸牛）"] }
+          ]
+        },
+        {
+          eyebrow: "05 / MARKET SIGNALS",
+          title: "Q2. 我為誰服務？",
+          subtitle: "穩固既有主力，並向 28–52 歲與流失老客延伸。",
+          cards: [
+            { title: "現有主力族群", body: "35y+ 需要寬鬆感的主婦女性日常鞋，重視舒適感受、認同價值感與聰明消費。" },
+            { tone: "sage", title: "未來優先經營族群", body: "28–52 歲向上向下擴散（28–32 歲穿進辦公室不突兀、52 歲以上穿著紮實安定），並召回流失老客（估計至少 +20% 營收空間）。" }
+          ]
+        },
+        {
+          eyebrow: "05 / MARKET SIGNALS",
+          title: "Q3. 為什麼選我？",
+          subtitle: "日常心智觸發點與差異化價格／風格定位。",
+          cards: [
+            { title: "心智占領點（Trigger）", body: "不想穿拖鞋太隨便，也不想穿上班鞋不舒服；套了就出門、不用花心思搭配，就有小用心。" },
+            { tone: "rose", title: "競品差異化定位", body: "區別於 Converse/無印純色帆布鞋與一般平底娃娃鞋，卡位「平底舒適 × 不撞款特色小眾」，價格較 VIVAIA 具優勢（半價以下）。" }
+          ]
+        },
+        {
+          eyebrow: "05 / MARKET SIGNALS",
+          title: "「日常舒適 × 特色小眾」",
+          subtitle: "花見小路的機會不在成為另一個運動品牌或平價女鞋。",
+          cards: [
+            { tone: "rose", title: "獨特交會點", body: "占領「比帆布鞋有質感、比精品舒適鞋好入手」的獨特交會點——「日常生活中，下意識就穿出門的鞋。」" }
+          ]
+        },
+        {
+          eyebrow: "05 / MARKET SIGNALS",
+          title: "Q3. 為什麼選我？｜品牌形象轉型路徑（現況 → 目標）",
+          subtitle: "化解「花布」從早期紅利變成「媽媽鞋、觀光客鞋、難搭配」包袱的風險。",
+          cards: [
+            { title: "i. 現況挑戰", bullets: ["僅停留在日系花布 × 台灣老師傅 × 真皮鞋墊等零碎敘述", "市場審美轉向極簡、機能、鬆弛感，「花布」易產生刻板印象", "直接使用日本地名較偏既有聯想"] },
+            { tone: "sage", title: "ii. 轉型目標", body: "縮小目標族群，強化「女性日常舒適穿搭首選」印象，重新梳理品牌路徑以縮小認知落差。" }
+          ]
+        },
+        {
+          eyebrow: "05 / MARKET SIGNALS",
+          title: "Q4. 用什麼實現承諾？",
+          subtitle: "核心產品價值提煉。",
+          cards: [
+            { tone: "rose", title: "聚焦三大具體利益", body: "不只停留在「花布、真皮鞋墊、台灣製造」，而是聚焦在「輕量貼地腳感、好走耐磨鞋底、局部花布拼接更融入穿搭」的「女性舒適日常鞋」。" }
+          ]
+        },
+        {
+          eyebrow: "06 / BRAND TRANSFORMATION",
+          title: "品牌形象轉型：從產品標籤，走向清楚定位",
+          subtitle: "縮小目標族群，強化「女性日常舒適鞋」的清晰印象。",
+          cards: [
+            { title: "目前認知", body: "日系花布 × 台灣老師傅 × 真皮鞋墊；產品基礎資訊分散，品牌核心不夠集中。" },
+            { tone: "rose", title: "目標認知", body: "女性日常舒適穿搭首選；懂亞洲腳型的日常舒適美學鞋。" }
+          ]
+        },
+        {
+          eyebrow: "05 / PRODUCT STRATEGY",
+          title: "產品組合：三層角色，建立清楚的資源順序",
+          subtitle: "資源優先順序：經典長青款 ＞ 特色材質進階款 ＞ 聯名 / 高端支線。",
+          cards: [
+            { num: "01 | 核心引流款", title: "日常百搭款", body: "素面、低調質感休閒鞋與樂福鞋；放大受眾基數與穿著頻率。" },
+            { num: "02 | 品牌辨識款", title: "工藝設計款", body: "獨家印花、異材質拼接；維持品牌獨特性與溢價能力。" },
+            { num: "03 | 場景延伸款", title: "特定機能 / 季節款", body: "防潑水通勤鞋、輕量旅行鞋；提升客單價與回購率。" }
+          ]
+        },
+        {
+          eyebrow: "05 / MARKET SIGNALS",
+          title: "Q5. 品牌命名建議＆短中長期規劃",
+          subtitle: "花見小路手製鞋 Hanamikoji Shoes 品牌命名適用性評估。",
+          cards: [
+            { title: "契合度優勢", body: "名字自帶畫面感、散步詩意與日系溫潤氣質，貼合「陪伴日常行走」精神。" },
+            { tone: "rose", title: "限制與決策建議", body: "中文與京都地名重合且「花」字易聯想只賣花布鞋，旅日人次高（2025 年約 670 萬人次、占 1/3）亦需留意識別。建議中文可評估調整，英文名稱保留既有資產並以視覺與副標重新詮釋。" }
+          ]
+        },
+        {
+          eyebrow: "06 / BRAND IDENTITY",
+          title: "品牌命名：保留資產，同時降低既有聯想限制",
+          subtitle: "透過視覺識別或副標，重新詮釋「花見」：在日常行走中遇見美好風景。",
+          cards: [
+            { title: "既有名稱優勢", body: "Hanamikoji 帶有畫面感、散步詩意與日系溫潤氣質，貼合陪伴日常行走的精神。" },
+            { tone: "alt", title: "名稱風險與解法", body: "中文「花見小路」與京都地名高度重合，「花」易讓新客以為只賣花布鞋；可評估調整中文名、保留英文名並強化副標。" }
+          ]
+        },
+        {
+          eyebrow: "06 / BRAND IDENTITY",
+          title: "命名方向：以副標重新定義品牌印象",
+          subtitle: "以下為策略討論方向，仍需搭配商標、識別與市場測試評估。",
+          cards: [
+            { title: "Hanamikoji｜花見小路手製鞋", body: "延續既有手製與品牌記憶。" },
+            { title: "Hanamikoji｜花製鞋", body: "簡潔聚焦製鞋工藝。" },
+            { tone: "rose", title: "Hanamikoji｜妳的舒適日常鞋", body: "直接點出女性日常舒適核心。" },
+            { tone: "sage", title: "Hanami｜舒適日常鞋 / 小花製鞋｜Hanami", body: "精簡英文主字搭配日常舒適定位。" }
+          ]
+        },
+        {
+          eyebrow: "07 / ROADMAP",
+          title: "短期｜1–2 年｜固本與對焦｜先把核心產品與營運做穩",
+          subtitle: "不建議（Don't）：加入過多品牌概念或受眾定義太廣；核心商品與營運模式未穩之前發展街邊店。",
+          cards: [
+            { tone: "rose", title: "建議優先執行 Do", bullets: ["提升主力商品產品力，優先改善鞋底耗損與耐用度，重建品質信任", "提高主力商品營業額占比與高毛利款式占比，建立穩定基本盤", "提高電商通路銷售版圖，收復既有市場", "統一視覺與溝通主軸，線上下溝通利益口吻", "提高內部執行落地能力與速度"] },
+            { title: "避免踩雷 Don't", bullets: ["不要塞入過多品牌概念或把受眾定義得太廣", "核心商品與營運模式尚未穩固前，不貿然擴張街邊店"] }
+          ]
+        },
+        {
+          eyebrow: "07 / ROADMAP",
+          title: "中期｜擴散與驗證＆長期｜5–10 年",
+          subtitle: "發展原則：先驗證獲利模型，再擴大規模。",
+          cards: [
+            { title: "中期｜2–3 年｜擴散與驗證", bullets: ["擴大通勤與旅遊等高潛力客群", "完成視覺識別系統整合與市場測試", "評估實際展店"] },
+            { tone: "sage", title: "長期｜5–10 年｜品類與市場延伸", body: "單店與單一市場模型重新獲利後，再談品類延伸與海外市場（含經銷）。" }
+          ]
+        },
+        {
+          eyebrow: "07 / LONG-TERM VISION",
+          title: "長期願景｜5–10 年｜規模與企業影響力",
+          subtitle: "品牌成長，也創造更好的企業影響力。",
+          cards: [
+            { tone: "rose", title: "規模與共好目標", bullets: ["年營業額突破一億元", "與無印良品、印花樂等品牌合作", "打造女性友善、育兒友善的職場環境", "以企業正向影響力為方向，評估取得 B 型企業認證"] }
+          ]
+        },
+        {
+          eyebrow: "STRATEGIC SUMMARY",
+          title: "策略總結：聚焦客群、產品與品牌承諾",
+          subtitle: "下一步不是急著做更多，而是讓每一項選擇都更清楚地服務同一個品牌方向。",
+          cards: [
+            { title: "客群", body: "從年齡標籤，轉向女性真實生活需求。" },
+            { tone: "alt", title: "產品", body: "從材質與工法，轉向具體穿著利益。" },
+            { tone: "rose", title: "品牌", body: "從花布文創印象，走向日常舒適美學。" }
+          ]
+        },
+        {
+          eyebrow: "07 / ROADMAP",
+          title: "2027｜前 12 個月行動路線圖 Action Plan｜讓策略真正落地",
+          subtitle: "分三階段推進對齊、測試與放大。",
+          cards: [
+            { num: "Month 1–3", title: "第一階段｜對齊與盤點", body: "內部通過 Brand Guide 與產品三層分工；盤點近一年客訴與退換貨原因，鎖定主力鞋款耐用度與鞋底改良清單。" },
+            { num: "Month 4–6", title: "第二階段｜重塑與測試", body: "改版官網與門市商品介紹（從工法名詞改為日常場景與穿著利益）；推出首批日常百搭素面／局部拼接測試款與保養指引。" },
+            { num: "Month 7–12", title: "第三階段｜優化與放大", body: "追蹤核心指標（主力款營收占比、舊客回購率、門市連帶率與客單價），淘汰低效品項，確立下一年度商品開發比例。" }
+          ]
+        },
+        {
+          type: "cover",
+          eyebrow: "ABBY CC STUDIO",
+          title: "感謝您的聆聽，期待更多回饋交流",
+          subtitle: "STRATEGY / POSITIONING / BRAND EXPERIENCE",
+          meta: "花見小路 HANAMIKOJI｜品牌策略整理（完整 62 頁互動簡報）"
+        }
+      ];
+
+      /* ========================================================================
+         3. DOM 參照與狀態
+         ======================================================================== */
+      const rootEl = document.getElementById("presentationRoot");
+      const slideViewportEl = document.getElementById("slideViewport");
+      const slideContentEl = document.getElementById("slideContent");
+      const pageCounterEl = document.getElementById("pageCounter");
+      const progressFillEl = document.getElementById("progressFill");
+      const btnPrev = document.getElementById("btnPrev");
+      const btnNext = document.getElementById("btnNext");
+      const btnFullscreen = document.getElementById("btnFullscreen");
+      const fsBtnLabel = document.getElementById("fsBtnLabel");
+      const btnOverview = document.getElementById("btnOverview");
+      const btnCloseOverview = document.getElementById("btnCloseOverview");
+      const overviewModal = document.getElementById("overviewModal");
+      const overviewGrid = document.getElementById("overviewGrid");
+      const tooltipEl = document.getElementById("chartTooltip");
+      const chapterPills = Array.from(document.querySelectorAll(".chapter-pill"));
+
+      let currentIndex = 0;
+      const totalSlides = slidesData.length;
+
+      /* ========================================================================
+         4. 浮動 Tooltip 控制
+         ======================================================================== */
+      function showTooltip(evt, htmlText) {
+        if (!tooltipEl || !htmlText) return;
+        tooltipEl.innerHTML = htmlText;
+        tooltipEl.classList.add("visible");
+        positionTooltip(evt);
+      }
+
+      function positionTooltip(evt) {
+        if (!tooltipEl || !tooltipEl.classList.contains("visible")) return;
+        const pad = 14;
+        const w = tooltipEl.offsetWidth || 220;
+        const h = tooltipEl.offsetHeight || 60;
+        let left = evt.clientX + pad;
+        let top = evt.clientY + pad;
+        if (left + w > window.innerWidth - 10) left = evt.clientX - w - pad;
+        if (top + h > window.innerHeight - 10) top = evt.clientY - h - pad;
+        tooltipEl.style.left = Math.max(8, left) + "px";
+        tooltipEl.style.top = Math.max(8, top) + "px";
+      }
+
+      function hideTooltip() {
+        if (tooltipEl) tooltipEl.classList.remove("visible");
+      }
+
+      /* ========================================================================
+         5. 互動 SVG 甜甜圈圖（第 24 頁 1,200 份問卷）
+         ======================================================================== */
+      function buildDonutSvg(items) {
+        const cx = 105;
+        const cy = 105;
+        const r = 74;
+        const strokeW = 28;
+        const circ = 2 * Math.PI * r;
+        let offset = 0;
+
+        const circles = items.map((it) => {
+          const len = (it.pct / 100) * circ;
+          const seg = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${it.color}" stroke-width="${strokeW}" stroke-dasharray="${len.toFixed(2)} ${circ.toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})" class="donut-seg" data-tip="<strong>${it.name}</strong><br/>占比：${it.pct}%" style="cursor:pointer;transition:opacity 0.2s ease;" />`;
+          offset += len;
+          return seg;
+        }).join("");
+
+        return `<svg width="210" height="210" viewBox="0 0 210 210">
+          ${circles}
+          <text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="11" fill="#7A685E">問卷樣本</text>
+          <text x="${cx}" y="${cy + 16}" text-anchor="middle" font-size="15" font-weight="700" fill="#3D2E27">1,200 份</text>
+        </svg>`;
+      }
+
+      function renderSurveyDimension(key) {
+        const ds = surveyDatasets[key] || surveyDatasets.age;
+        const area = document.getElementById("surveyChartArea");
+        if (!area) return;
+
+        area.innerHTML = `
+          <div>${buildDonutSvg(ds.items)}</div>
+          <div style="display:flex;flex-direction:column;gap:10px;width:100%;">
+            <div class="legend-list">
+              ${ds.items.map((it) => `
+                <div class="legend-item" data-tip="<strong>${ds.label}｜${it.name}</strong><br/>占比：${it.pct}%">
+                  <span class="legend-left"><span class="legend-dot" style="background:${it.color}"></span>${it.name}</span>
+                  <span class="legend-pct">${it.pct}%</span>
+                </div>
+              `).join("")}
+            </div>
+            <div class="callout" style="font-size:12.5px;">💡 ${ds.insight}</div>
+          </div>
+        `;
+
+        area.querySelectorAll("[data-tip]").forEach((el) => {
+          el.addEventListener("mousemove", (e) => showTooltip(e, el.getAttribute("data-tip")));
+          el.addEventListener("mouseleave", hideTooltip);
+        });
+      }
+
+      /* ========================================================================
+         6. 投影片渲染邏輯
+         ======================================================================== */
+      function renderSlide(index) {
+        const safeIndex = Math.max(0, Math.min(totalSlides - 1, index));
+        currentIndex = safeIndex;
+        const s = slidesData[safeIndex];
+        let html = "";
+
+        if (s.type === "cover") {
+          html = `
+            <div class="cover-box">
+              <div class="eyebrow">${s.eyebrow || ""}</div>
+              <h1 class="cover-title">${s.title || ""}</h1>
+              <p class="slide-subtitle">${s.subtitle || ""}</p>
+              ${s.meta ? `<div class="cover-meta">${s.meta}</div>` : ""}
+              <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px;">
+                <button class="icon-btn primary" id="btnStartDeck" style="padding:9px 18px;font-size:13px;">開始瀏覽簡報 →</button>
+                <button class="icon-btn" id="btnCoverOverview" style="padding:9px 16px;font-size:13px;">⊞ 查看 62 頁目錄</button>
+              </div>
+            </div>
+          `;
+        } else {
+          html += `
+            <div class="slide-header-row">
+              <div>
+                ${s.eyebrow ? `<div class="eyebrow">${s.eyebrow}</div>` : ""}
+                ${s.title ? `<h1 class="slide-title">${s.title}</h1>` : ""}
+                ${s.subtitle ? `<p class="slide-subtitle">${s.subtitle}</p>` : ""}
+              </div>
+              <span class="page-badge">第 ${safeIndex + 1} / ${totalSlides} 頁</span>
+            </div>
+          `;
+
+          if (safeIndex === 23) {
+            // 第 24 頁：1,200 份問卷互動切換
+            html += `
+              <div class="card">
+                <div class="tab-pills" id="surveyTabs">
+                  ${Object.keys(surveyDatasets).map((k) => `<button class="tab-pill ${k === "age" ? "active" : ""}" data-key="${k}">${surveyDatasets[k].label}</button>`).join("")}
+                </div>
+                <div class="donut-layout" id="surveyChartArea"></div>
+              </div>
+            `;
+          } else if (safeIndex === 13 || safeIndex === 19) {
+            // 第 14 頁與第 20 頁：2x2 互動象限圖
+            const isComp = safeIndex === 19;
+            const cells = isComp
+              ? [
+                  { cls: "", title: "國際大牌（品牌驅動 × 高機能信任）", body: "Converse, Vans, Keds, Superga, Skechers, HOKA, New Balance" },
+                  { cls: "", title: "台灣在地舒適女鞋（工藝驅動 × 高機能信任）", body: "D+AF, Ann'S, Grace Gift, FM, 阿瘦, La new, DK 呼吸鞋" },
+                  { cls: "highlight", title: "文創職人與小眾設計（品牌驅動 × 風格情緒價值）", body: "林果良品 ORINGO, HTHREE, SOU・SOU" },
+                  { cls: "sage", title: "服飾穿搭跨界鞋款（工藝驅動 × 風格情緒價值）", body: "PAZZO, Meier.Q, MERCCI22, GU, ZARA" }
+                ]
+              : [
+                  { cls: "", title: "等級二：品牌刷新 Brand Refresh", body: "升級視覺 VI（Logo/色彩）、統一社群與網站風格" },
+                  { cls: "highlight", title: "等級四：全面品牌再造 Full Rebranding", body: "重寫定位願景、重新命名、重塑組織與產品線" },
+                  { cls: "", title: "等級一：體驗與細節優化", body: "優化客服包裝、修訂日常文案與銷售話術" },
+                  { cls: "sage", title: "等級三：戰略轉型 Strategic Pivot", body: "維持 Logo/名稱、重定義客群與價值主張" }
+                ];
+
+            html += `
+              <div class="matrix-2x2">
+                <div class="matrix-axis axis-top">${isComp ? "▲ 高機能與大眾口碑信任" : "▲ 變動範圍高"}</div>
+                <div class="matrix-axis axis-bottom">${isComp ? "▼ 高風格與穿搭情緒價值" : "▼ 變動範圍低"}</div>
+                <div class="matrix-axis axis-left">${isComp ? "品牌行銷驅動" : "戰略改變低"}</div>
+                <div class="matrix-axis axis-right">${isComp ? "供應鏈/工藝驅動" : "戰略改變高"}</div>
+                ${cells.map((c) => `
+                  <div class="matrix-cell ${c.cls}" data-tip="<strong>${c.title}</strong><br/>${c.body}">
+                    <h3 class="card-title">${c.title}</h3>
+                    <div class="card-body">${c.body}</div>
+                  </div>
+                `).join("")}
+              </div>
+            `;
+          } else {
+            if (Array.isArray(s.bars) && s.bars.length > 0) {
+              html += `
+                <div class="card">
+                  ${s.bars.map((b) => `
+                    <div class="bar-row" data-tip="<strong>${b.label}</strong><br/>數值：${b.val}">
+                      <div class="bar-label">${b.label}</div>
+                      <div class="bar-track"><div class="bar-fill" data-width="${b.pct}%"></div></div>
+                      <div class="bar-val">${b.val}</div>
+                    </div>
+                  `).join("")}
+                </div>
+              `;
+            }
+
+            if (s.table) {
+              html += `
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr>${s.table.headers.map((h) => `<th>${h}</th>`).join("")}</tr></thead>
+                    <tbody>
+                      ${s.table.rows.map((r, rIdx) => `
+                        <tr class="${s.table.highlightLast && rIdx === s.table.rows.length - 1 ? "highlight-row" : ""}">
+                          ${r.map((cell) => `<td>${cell}</td>`).join("")}
+                        </tr>
+                      `).join("")}
+                    </tbody>
+                  </table>
+                </div>
+              `;
+            }
+
+            if (Array.isArray(s.cards) && s.cards.length > 0) {
+              const gridClass = s.cards.length === 1 ? "grid-1" : (s.cards.length === 3 ? "grid-3" : "grid-2");
+              html += `
+                <div class="${gridClass}" id="interactiveCardsGrid">
+                  ${s.cards.map((c, idx) => `
+                    <div class="card interactive-card ${c.tone || ""}" data-card-idx="${idx}">
+                      ${c.tag ? `<span class="tag">${c.tag}</span>` : ""}
+                      ${c.num ? `<div class="card-num">${c.num}</div>` : ""}
+                      ${c.title ? `<h3 class="card-title">${c.title}</h3>` : ""}
+                      <div class="card-body">
+                        ${c.body ? `<p>${c.body}</p>` : ""}
+                        ${c.bullets ? `<ul>${c.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>` : ""}
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+              `;
+              if (s.cards.length > 1) {
+                html += `
+                  <div class="inspector-bar">
+                    <span>💡 點擊任一張卡片可突顯重點焦點</span>
+                    <span id="inspectorFocusLabel">尚未選定焦點</span>
+                  </div>
+                `;
+              }
+            }
+          }
+
+          if (s.callout) {
+            html += `<div class="callout">${s.callout}</div>`;
+          }
+          if (s.note) {
+            html += `<p class="source-note">${s.note}</p>`;
+          }
+        }
+
+        slideContentEl.innerHTML = html;
+        slideViewportEl.scrollTop = 0;
+
+        // 更新頁碼、進度條與章節高亮
+        pageCounterEl.textContent = `${safeIndex + 1} / ${totalSlides}`;
+        progressFillEl.style.width = `${((safeIndex + 1) / totalSlides) * 100}%`;
+        btnPrev.disabled = safeIndex === 0;
+        btnNext.disabled = safeIndex === totalSlides - 1;
+
+        chapterPills.forEach((pill) => {
+          const target = Number(pill.getAttribute("data-goto"));
+          const nextPill = chapterPills[chapterPills.indexOf(pill) + 1];
+          const nextTarget = nextPill ? Number(nextPill.getAttribute("data-goto")) : totalSlides;
+          pill.classList.toggle("active", safeIndex >= target && safeIndex < nextTarget);
+        });
+
+        // 啟動長條圖寬度動畫
+        requestAnimationFrame(() => {
+          slideContentEl.querySelectorAll(".bar-fill[data-width]").forEach((el) => {
+            el.style.width = el.getAttribute("data-width");
+          });
+        });
+
+        // 綁定 Tooltip 事件
+        slideContentEl.querySelectorAll("[data-tip]").forEach((el) => {
+          el.addEventListener("mousemove", (e) => showTooltip(e, el.getAttribute("data-tip")));
+          el.addEventListener("mouseleave", hideTooltip);
+        });
+
+        // 綁定第 24 頁問卷分頁切換
+        const tabsEl = document.getElementById("surveyTabs");
+        if (tabsEl) {
+          renderSurveyDimension("age");
+          tabsEl.querySelectorAll(".tab-pill").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              tabsEl.querySelectorAll(".tab-pill").forEach((b) => b.classList.remove("active"));
+              btn.classList.add("active");
+              renderSurveyDimension(btn.getAttribute("data-key"));
+            });
+          });
+        }
+
+        // 綁定卡片焦點選擇
+        const cardsGrid = document.getElementById("interactiveCardsGrid");
+        if (cardsGrid) {
+          cardsGrid.querySelectorAll(".card.interactive-card").forEach((cardEl) => {
+            cardEl.addEventListener("click", () => {
+              const isSelected = cardEl.classList.contains("selected-focus");
+              cardsGrid.querySelectorAll(".card.interactive-card").forEach((el) => el.classList.remove("selected-focus"));
+              const labelEl = document.getElementById("inspectorFocusLabel");
+              if (!isSelected) {
+                cardEl.classList.add("selected-focus");
+                const heading = (cardEl.querySelector(".card-title") || cardEl.querySelector(".card-num") || {}).textContent || "重點項目";
+                if (labelEl) labelEl.innerHTML = `目前聚焦：<strong>${heading}</strong>`;
+              } else if (labelEl) {
+                labelEl.textContent = "尚未選定焦點";
+              }
+            });
+          });
+        }
+
+        // 綁定封面快速按鈕
+        const btnStartDeck = document.getElementById("btnStartDeck");
+        if (btnStartDeck) btnStartDeck.addEventListener("click", () => renderSlide(1));
+        const btnCoverOverview = document.getElementById("btnCoverOverview");
+        if (btnCoverOverview) btnCoverOverview.addEventListener("click", openOverview);
+      }
+
+      /* ========================================================================
+         7. 真正的 Fullscreen API 全螢幕控制與狀態同步
+         ======================================================================== */
+      function getFullscreenElement() {
+        return (
+          document.fullscreenElement ||
+          document.webkitFullscreenElement ||
+          document.mozFullScreenElement ||
+          document.msFullscreenElement ||
+          null
+        );
+      }
+
+      function syncFullscreenButton() {
+        const active = Boolean(getFullscreenElement());
+        if (fsBtnLabel) {
+          fsBtnLabel.textContent = active ? "✕ 退出全螢幕" : "⛶ 全螢幕";
+        }
+        if (btnFullscreen) {
+          btnFullscreen.setAttribute("aria-pressed", active ? "true" : "false");
+        }
+      }
+
+      async function toggleFullscreen() {
+        const fsEl = getFullscreenElement();
+        try {
+          if (fsEl) {
+            const exitFn =
+              document.exitFullscreen ||
+              document.webkitExitFullscreen ||
+              document.mozCancelFullScreen ||
+              document.msExitFullscreen;
+            if (exitFn) await exitFn.call(document);
+          } else if (rootEl) {
+            const reqFn =
+              rootEl.requestFullscreen ||
+              rootEl.webkitRequestFullscreen ||
+              rootEl.mozRequestFullScreen ||
+              rootEl.msRequestFullscreen;
+            if (reqFn) await reqFn.call(rootEl);
+          }
+        } catch (err) {
+          console.error("Fullscreen API 切換失敗：", err);
+        } finally {
+          syncFullscreenButton();
+        }
+      }
+
+      if (btnFullscreen) {
+        btnFullscreen.addEventListener("click", toggleFullscreen);
+      }
+
+      ["fullscreenchange", "webkitfullscreenchange", "mozfullscreenchange", "MSFullscreenChange"].forEach((evt) => {
+        document.addEventListener(evt, syncFullscreenButton);
+      });
+
+      /* ========================================================================
+         8. 62 頁縮圖總覽、導覽按鈕、鍵盤與手勢
+         ======================================================================== */
+      function openOverview() {
+        overviewGrid.innerHTML = slidesData.map((item, idx) => `
+          <button class="thumb-card ${idx === currentIndex ? "current" : ""}" data-idx="${idx}">
+            <div class="thumb-num">第 ${idx + 1} 頁${item.eyebrow ? "・" + item.eyebrow : ""}</div>
+            <div class="thumb-title">${item.title || "投影片"}</div>
+          </button>
+        `).join("");
+
+        overviewGrid.querySelectorAll(".thumb-card").forEach((card) => {
+          card.addEventListener("click", () => {
+            const targetIdx = Number(card.getAttribute("data-idx"));
+            closeOverview();
+            renderSlide(targetIdx);
+          });
+        });
+
+        overviewModal.classList.add("open");
+      }
+
+      function closeOverview() {
+        overviewModal.classList.remove("open");
+      }
+
+      btnOverview.addEventListener("click", openOverview);
+      btnCloseOverview.addEventListener("click", closeOverview);
+      overviewModal.addEventListener("click", (e) => {
+        if (e.target === overviewModal) closeOverview();
+      });
+
+      btnPrev.addEventListener("click", () => renderSlide(currentIndex - 1));
+      btnNext.addEventListener("click", () => renderSlide(currentIndex + 1));
+
+      chapterPills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const targetIdx = Number(pill.getAttribute("data-goto"));
+          if (!Number.isNaN(targetIdx)) renderSlide(targetIdx);
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (overviewModal.classList.contains("open")) {
+          if (e.key === "Escape") closeOverview();
+          return;
+        }
+        if (e.key === "ArrowRight" || e.key === "PageDown") {
+          e.preventDefault();
+          renderSlide(currentIndex + 1);
+        } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+          e.preventDefault();
+          renderSlide(currentIndex - 1);
+        } else if (e.key === "f" || e.key === "F") {
+          e.preventDefault();
+          toggleFullscreen();
+        } else if (e.key === "g" || e.key === "G") {
+          e.preventDefault();
+          openOverview();
+        }
+      });
+
+      // 滑鼠滾輪翻頁（於簡報主容器內）
+      let wheelLock = false;
+      rootEl.addEventListener("wheel", (e) => {
+        if (overviewModal.classList.contains("open")) return;
+        // 若內容區塊本身可垂直捲動且尚未到底／頂，優先讓內容捲動
+        const canScrollDown = slideViewportEl.scrollTop + slideViewportEl.clientHeight < slideViewportEl.scrollHeight - 4;
+        const canScrollUp = slideViewportEl.scrollTop > 4;
+        if ((e.deltaY > 0 && canScrollDown) || (e.deltaY < 0 && canScrollUp)) return;
+
+        if (wheelLock || Math.abs(e.deltaY) < 28) return;
+        wheelLock = true;
+        if (e.deltaY > 0) renderSlide(currentIndex + 1);
+        else renderSlide(currentIndex - 1);
+        setTimeout(() => { wheelLock = false; }, 320);
+      }, { passive: true });
+
+      // 滑鼠微光跟隨與觸控滑動翻頁
+      let touchStartX = 0;
+      rootEl.addEventListener("mousemove", (e) => {
+        const rect = rootEl.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const xPct = Math.round(((e.clientX - rect.left) / rect.width) * 100);
+        const yPct = Math.round(((e.clientY - rect.top) / rect.height) * 100);
+        rootEl.style.setProperty("--spot-x", xPct + "%");
+        rootEl.style.setProperty("--spot-y", yPct + "%");
+      });
+
+      slideViewportEl.addEventListener("touchstart", (e) => {
+        if (e.touches && e.touches.length === 1) touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+
+      slideViewportEl.addEventListener("touchend", (e) => {
+        if (!touchStartX || !e.changedTouches || !e.changedTouches.length) return;
+        const deltaX = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(deltaX) > 65) {
+          if (deltaX < 0) renderSlide(currentIndex + 1);
+          else renderSlide(currentIndex - 1);
+        }
+        touchStartX = 0;
+      }, { passive: true });
+
+      // 初始化
+      renderSlide(0);
+      syncFullscreenButton();
+    })();
+  </script>
+</body>
+</html>
